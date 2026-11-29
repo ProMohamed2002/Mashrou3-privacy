@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Account Deletion Request Page for Mashrou3 (SSTS) by Enova Solutions.">
+  <title>Delete Account - Mashrou3 (SSTS) | Enova Solutions</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.7;
+      color: #1f2937;
+      background: #f3f4f6;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 760px;
+      margin: 20px auto;
+      background: #ffffff;
+      padding: 36px;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    }
+    h1 {
+      color: #111827;
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 12px;
+      margin-top: 0;
+      font-size: 1.5rem;
+    }
+    h2 {
+      color: #1d4ed8;
+      font-size: 1.15rem;
+      margin-top: 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+    .info-box {
+      background: #f8fafc;
+      border-left: 4px solid #2563eb;
+      padding: 14px 18px;
+      border-radius: 6px;
+      margin: 18px 0;
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #374151;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+    .btn-danger {
+      background: #dc2626;
+      color: #ffffff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 8px;
+    }
+    .btn-danger:hover {
+      background: #b91c1c;
+    }
+    .success-msg {
+      display: none;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      padding: 16px;
+      border-radius: 8px;
+      margin-top: 16px;
+    }
+    .ar {
+      direction: rtl;
+      text-align: right;
+      border-top: 2px dashed #e5e7eb;
+      margin-top: 36px;
+      padding-top: 28px;
+    }
+    .ar .info-box {
+      border-left: none;
+      border-right: 4px solid #2563eb;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid #e5e7eb;
+      color: #6b7280;
+      font-size: 0.85rem;
+    }
+    @media (max-width: 600px) {
+      .container { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <span class="badge">Mashrou3 (SSTS) — Enova Solutions</span>
+  <h1>Request Account & Data Deletion</h1>
+
+  <p>
+    This official page allows users of the <strong>Mashrou3 (Smart Student Transport System - SSTS)</strong> mobile application, operated by <strong>Enova Solutions</strong>, to permanently delete their account and associated personal data without needing to access or reinstall the app.
+  </p>
+
+  <div class="info-box">
+    <strong>What happens when you request deletion:</strong>
+    <ul style="margin: 8px 0 0 0; padding-left: 20px;">
+      <li><strong>Deleted Data:</strong> Your profile details (name, email, username), authentication credentials, saved home/pickup coordinates, and push notification (FCM) tokens will be permanently erased.</li>
+      <li><strong>Retained Data:</strong> Minimal anonymized trip/attendance logs may be retained only where strictly required for school safety auditing or legal compliance.</li>
+      <li><strong>Processing Time:</strong> Verified deletion requests are completed within <strong>7 business days</strong>.</li>
+    </ul>
+  </div>
+
+  <h2>Submit Deletion Request Form</h2>
+  <form id="deletionForm" onsubmit="handleDeletionSubmit(event)">
+    <div class="form-group">
+      <label for="identifier">Registered Email Address or Username *</label>
+      <input type="text" id="identifier" required placeholder="e.g., student@example.com or username">
+    </div>
+
+    <div class="form-group">
+      <label for="role">Account Role *</label>
+      <select id="role" required>
+        <option value="Student">Student</option>
+        <option value="Parent">Parent / Guardian</option>
+        <option value="Driver">Driver</option>
+        <option value="Administrator">School / Transport Administrator</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="reason">Additional Details (Optional)</label>
+      <textarea id="reason" rows="3" placeholder="Optional note or school name to help locate your account faster..."></textarea>
+    </div>
+
+    <button type="submit" class="btn-danger">Submit Account Deletion Request</button>
+  </form>
+
+  <div id="successBox" class="success-msg">
+    <strong>Request Prepared!</strong> Your email client has been opened to send the official deletion request to <strong>ssts.csed.2026@gmail.com</strong>. If your email app did not open automatically, please email us directly at <a href="mailto:ssts.csed.2026@gmail.com">ssts.csed.2026@gmail.com</a> with your registered email/username. We will confirm and complete deletion within 7 business days.
+  </div>
+
+  <p style="margin-top: 20px; font-size: 0.92rem;">
+    <strong>In-App Alternative:</strong> You can also delete your account immediately inside the Mashrou3 app via <em>Profile &rarr; Account Settings &rarr; Delete Account</em>. |
+    <a href="./index.html">View Privacy Policy</a>
+  </p>
+
+  <!-- ARABIC SECTION -->
+  <div class="ar">
+    <h1>طلب حذف الحساب والبيانات — تطبيق مشروع (Mashrou3)</h1>
+    <p>
+      تتيح هذه الصفحة الرسمية لمستخدمي تطبيق <strong>مشروع (نظام النقل الذكي للطلاب - SSTS)</strong> التابع لشركة <strong>Enova Solutions</strong> تقديم طلب لحذف حساباتهم وبياناتهم الشخصية نهائياً دون الحاجة إلى الدخول للتطبيق أو إعادة تثبيته.
+    </p>
+
+    <div class="info-box">
+      <strong>تفاصيل عملية حذف البيانات:</strong>
+      <ul style="margin: 8px 0 0 0; padding-right: 20px;">
+        <li><strong>البيانات التي يتم حذفها نهائياً:</strong> بيانات الملف الشخصي (الاسم، البريد الإلكتروني، اسم المستخدم)، بيانات تسجيل الدخول، إحداثيات المنزل ونقطة التجمع، ورموز الإشعارات (FCM Tokens).</li>
+        <li><strong>البيانات المحتفظ بها:</strong> قد يتم الاحتفاظ بسجلات رحلات محدودة ومجهولة الهوية فقط عند الضرورة لأغراض السلامة المدرسية أو الامتثال القانوني.</li>
+        <li><strong>مدة التنفيذ:</strong> يتم تنفيذ طلبات الحذف بعد التحقق منها خلال <strong>7 أيام عمل</strong> كحد أقصى.</li>
+      </ul>
+    </div>
+
+    <p>
+      <strong>طريقة الحذف من داخل التطبيق:</strong> يمكنك أيضاً حذف حسابك مباشرة من داخل تطبيق مشروع عبر الدخول إلى <em>الملف الشخصي &larr; إعدادات الحساب &larr; حذف الحساب</em>، أو استخدام النموذج أعلاه لإرسال طلب حذف خارجي إلى بريد الدعم:
+      <a href="mailto:ssts.csed.2026@gmail.com">ssts.csed.2026@gmail.com</a>.
+    </p>
+  </div>
+
+  <div class="footer">
+    &copy; 2026 Enova Solutions — Mashrou3 (SSTS). All rights reserved.
+  </div>
+</div>
+
+<script>
+  function handleDeletionSubmit(e) {
+    e.preventDefault();
+    const identifier = document.getElementById('identifier').value.trim();
+    const role = document.getElementById('role').value;
+    const reason = document.getElementById('reason').value.trim();
+
+    const subject = encodeURIComponent('Account Deletion Request - Mashrou3 (SSTS)');
+    const body = encodeURIComponent(
+      `Hello Enova Solutions Support Team,
+
+` +
+      `I would like to request the permanent deletion of my Mashrou3 (SSTS) account and associated personal data.
+
+` +
+      `- Registered Email / Username: ${identifier}
+` +
+      `- Account Role: ${role}
+` +
+      `- Additional Notes: ${reason || 'N/A'}
+
+` +
+      `Please confirm once the deletion is completed.
+Thank you.`
+    );
+
+    document.getElementById('successBox').style.display = 'block';
+    window.location.href = `mailto:ssts.csed.2026@gmail.com?subject=${subject}&body=${body}`;
+  }
+</script>
+</body>
+</html>
